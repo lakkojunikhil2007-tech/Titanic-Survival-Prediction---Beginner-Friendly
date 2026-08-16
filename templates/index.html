@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Titanic Survival Predictor</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Titanic Survival Predictor</h1>
+
+    <form action="/predict" method="POST">
+
+        <label>Passenger Class</label>
+
+        <select name="pclass" id="pclass">
+
+            <option value="1"
+            {% if pclass == 1 %}selected{% endif %}>
+            First Class
+            </option>
+
+            <option value="2"
+            {% if pclass == 2 %}selected{% endif %}>
+            Second Class
+            </option>
+
+            <option value="3"
+            {% if pclass == 3 %}selected{% endif %}>
+            Third Class
+            </option>
+
+        </select>
+
+        <label>Age</label>
+
+        <input type="number"
+               name="age"
+               min="0"
+               max="100"
+               value="{{ age if age else '' }}"
+               required>
+
+        <label>Fare</label>
+
+        <input type="number"
+               name="fare"
+               id="fare"
+               min="0"
+               max="600"
+               step="0.01"
+               placeholder="Typical range: 5 - 250"
+               value="{{ fare if fare else '' }}"
+               required>
+
+        <p id="fareSuggestion"></p>
+
+        <label>Gender</label>
+
+        <select name="sex">
+
+            <option value="male"
+            {% if sex == 'male' %}selected{% endif %}>
+            Male
+            </option>
+
+            <option value="female"
+            {% if sex == 'female' %}selected{% endif %}>
+            Female
+            </option>
+
+        </select>
+
+        <label>Siblings / Spouse Aboard</label>
+
+        <input type="number"
+               name="sibsp"
+               min="0"
+               value="{{ sibsp if sibsp else '' }}"
+               required>
+
+        <label>Parents / Children Aboard</label>
+
+        <input type="number"
+               name="parch"
+               min="0"
+               value="{{ parch if parch else '' }}"
+               required>
+
+        <label>Embarked</label>
+
+        <select name="embarked">
+
+            <option value="S"
+            {% if embarked == 'S' %}selected{% endif %}>
+            Southampton
+            </option>
+
+            <option value="C"
+            {% if embarked == 'C' %}selected{% endif %}>
+            Cherbourg
+            </option>
+
+            <option value="Q"
+            {% if embarked == 'Q' %}selected{% endif %}>
+            Queenstown
+            </option>
+
+        </select>
+
+        <button type="submit">
+            Predict Survival
+        </button>
+
+    </form>
+
+    <h2>{{ prediction_text }}</h2>
+
+    <h3>{{ probability_text }}</h3>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>
